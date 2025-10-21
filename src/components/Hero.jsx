@@ -1,4 +1,6 @@
 import heroImage from "../assets/images/copy-space-italian-food-ingredients.jpg";
+import { Link } from "react-router-dom";
+
 
 const Hero = () => {
   return (
@@ -13,12 +15,12 @@ const Hero = () => {
     <p className="text-gray-700 text-base sm:text-lg mb-6">
       Enjoy best food from our chefs – fresh, hot, and packed with flavor. Dine in or order online!
     </p>
-    <a
-      href="/menu"
+    <Link
+      to="/menu"
       className="inline-block px-6 py-3 bg-orange-600 text-white font-semibold rounded hover:bg-orange-700 transition"
     >
       View Menu
-    </a>
+    </Link>
   </div>
 </section>
 
