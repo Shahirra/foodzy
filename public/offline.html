@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline - Foodzy</title>
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        background-color: #fff7ed;
+        color: #333;
+        text-align: center;
+        padding: 40px;
+      }
+      .container {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 20px;
+      }
+      h1 {
+        color: #f97316;
+      }
+      p {
+        color: #555;
+      }
+      button {
+        background-color: #f97316;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #ea580c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img src="/icons/icon-192x192.png" alt="Foodzy Logo" />
+      <h1>You're Offline</h1>
+      <p>It looks like you’ve lost your internet connection.<br />Don’t worry — you can still browse saved pages.</p>
+      <button onclick="window.location.reload()">Try Again</button>
+    </div>
+  </body>
+</html>

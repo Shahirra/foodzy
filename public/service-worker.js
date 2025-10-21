@@ -1,65 +1,50 @@
-const CACHE_NAME = "foodzy-cache-v1"; // ← غيّري الرقم كل مرة تعملي build جديد
+const CACHE_NAME = "foodzy-cache-v1";
 const OFFLINE_URL = "/offline.html";
 
-// ✅ الملفات الأساسية اللي تتخزن أول ما الأبلكيشن يشتغل
-const ASSETS_TO_CACHE = [
+const urlsToCache = [
   "/",
   "/index.html",
+  "/offline.html",
   "/manifest.json",
-  OFFLINE_URL,
-  "/icons/icon-192x192.png",
-  "/icons/icon-512x512.png",
-  "/assets/index.css", // مثال للستايل الرئيسي
+  "/assets/index.css",
+  "/assets/index.js",
+  "/logo.png"
 ];
 
-// 🏗️ أثناء التثبيت (install)
 self.addEventListener("install", (event) => {
-  console.log("[Service Worker] Installing...");
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log("[Service Worker] Caching assets...");
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache))
   );
-  self.skipWaiting(); // يفعّل النسخة الجديدة فورًا
+  self.skipWaiting();
 });
 
-// 🧹 أثناء التفعيل (activate)
 self.addEventListener("activate", (event) => {
-  console.log("[Service Worker] Activated");
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            console.log("🗑 Deleting old cache:", cache);
+            return caches.delete(cache);
+          }
+        })
       );
     })
   );
   self.clients.claim();
 });
 
-// 🌐 عند أي طلب (fetch)
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return; // نتجاهل POST وغيرها
-
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // ✅ رجّع من الكاش لو موجود
-        return cachedResponse;
-      }
-
-      // 🌍 لو مش موجود، نحاول نجيب من الشبكة
-      return fetch(event.request)
-        .then((networkResponse) => {
-          // نخزّن نسخة من أي ملف جديد يتم تحميله
-          return caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, networkResponse.clone());
-            return networkResponse;
-          });
+    caches.match(event.request).then((response) => {
+      return (
+        response ||
+        fetch(event.request).catch(() => {
+          if (event.request.mode === "navigate") {
+            return caches.match(OFFLINE_URL);
+          }
         })
-
+      );
     })
   );
 });
